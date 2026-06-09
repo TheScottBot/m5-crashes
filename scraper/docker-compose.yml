@@ -1,0 +1,17 @@
+services:
+  m5-scraper:
+    build: .
+    image: m5-scraper:latest
+    volumes:
+      - ./output:/app/output   # DB and charts land here on the host
+
+  # Optional: run on a schedule with cron inside the container
+  # Uncomment and adjust the cron block below if you want daily runs
+  # m5-scraper-cron:
+  #   build: .
+  #   image: m5-scraper:latest
+  #   volumes:
+  #     - ./output:/app/output
+  #   entrypoint: >
+  #     sh -c "echo '0 8 * * * python /app/m5_scraper.py >> /app/output/scraper.log 2>&1'
+  #            | crontab - && crond -f"
